@@ -25,10 +25,11 @@ judge 會回你太大或太小
 ## Permuted Binary Strings
 
 題敘：存在著一種 $1$ 到 $n$ 的排列，你可以問 01 字串，judge會把這個字串案隱藏排列重排
+
 要求 log(n) 次找出答案  ( $1 \le n \le 1000$ 然後訊問次數小於 10 )
 
 ㄟ log ... 常常遇到他就是切一半再切一半再切一半再切一半....
-所以就 切一半再切一半再切一半再切一半....
+所以就... 切一半再切一半再切一半再切一半....
 
 <img width="426" height="172" alt="image" src="https://github.com/user-attachments/assets/aab916d3-96d7-450e-993b-cf9f072c0056" />
 
@@ -40,6 +41,23 @@ judge 會回你太大或太小
 要思考的人先在這邊跳掉
 
 好 重點就是 同一層的藍藍的一坨能一次解決  然後快樂 AC
+
+構造詢問 + 建構解 (code)：
+```cpp
+for (int i=9;i>=0;i--){
+    string s;
+    for (int j=1;j<=n;j++){
+        if (j & (1<<i)) s += '1';
+        else s += '0';
+    }
+    cout<<"? "<<s<<endl;
+    
+    string inp; cin>>inp;
+    for (int j=0;j<n;j++){
+        if (inp[j] == '1') ans[j] |= (1<<i);
+    }
+}
+```
 
 ## Colored Chairs
 撰寫中 ...
